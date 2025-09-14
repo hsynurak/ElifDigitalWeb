@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block title %}Ana Sayfa{% endblock %}
+
+{% block style_css %}
+     <style>
+          .hero-slider .carousel-item {
+               height: 30vh;
+               min-height: 360px;
+          }
+           
+          .hero-slider .carousel-inner {
+               border-radius: 24px;
+               overflow: hidden;
+          }
+           
+          .hero-slider .carousel-item img {
+               display: block;          
+               width: 100%;            
+               height: 100%;
+               object-fit: cover;      
+               margin: 0;             
+          }
+           
+          .hero-slider .carousel-caption { 
+               text-shadow: 0 2px 8px rgba(0,0,0,.5); 
+          }
+           
+          .mainpage-summary-content {
+               padding: 20px;
+               border-radius: 8px;
+               margin: 20px auto;
+               background-color: #f8f9fa;
+          }
+          .mainpage-summary-content h3 {
+               font-size: 1.5rem;
+               margin-bottom: 15px;
+               color: #07777a;
+          }
+
+          .mainpage-summary-image {
+               
+          }
+
+          .main_button {
+               background-color: #dbbf95;
+               color: #2a2836;
+               border: none;
+               padding: 10px 20px;
+               border-radius: 5px;
+               font-weight: bold;
+               text-decoration: none;
+          }
+          .main_button:hover {
+               background-color: #2a2836;
+               color: #dbbf95;
+          }
+     </style>
+{% endblock %}
+
+{% block content %}
+     <div id="heroSlider" class="carousel slide hero-slider m-5"
+          data-bs-ride="carousel"
+          data-bs-interval="4000"
+          data-bs-touch="true"
+          data-bs-pause="hover">
+     <div class="carousel-indicators">
+          {% for item in carousel_items %}
+          <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="{{ forloop.counter0 }}" class="{% if forloop.first %}active{% endif %}" aria-current="true" aria-label="{{ forloop.counter }}"></button>
+          {% endfor %}
+     </div>
+     <div class="carousel-inner">
+          {% for item in carousel_items %}
+          <div class="carousel-item {% if forloop.first %}active{% endif %}">
+               <img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">
+               <div class="carousel-caption d-none d-md-block">
+                    <h5>{{ item.title }}</h5>
+               </div>
+          </div>
+          {% endfor %}
+     </div>
+     <button class="carousel-control-prev" type="button" data-bs-target="#heroSlider" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Önceki</span>
+     </button>
+     <button class="carousel-control-next" type="button" data-bs-target="#heroSlider" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Sonraki</span>
+     </button>
+     </div>
+
+     <div class="hizmetlerimiz container mainpage-summary">
+          <div class="row">
+               <div class="col-6 mainpage-summary-image d-flex align-items-center justify-content-center">
+                    <div class="about-image-wrap custom-border-radius-start">
+                         <img src={% static "/images/others/kis_kreasyonu01.png" %} class="about-image custom-border-radius-start img-fluid" alt="">
+                    </div>
+               </div>
+               <div class="col-6">
+                    <div class="mainpage-summary-content ">
+                         <h3>Tekstil Ürünlerinde Sınırsız Renk ve Tasarım Özgürlüğü</h3>
+                         <p>
+                              Süblimasyon dijital baskı tekniğimiz ile düşük metrajlardan yüksek hacimli üretime kadar, polyester kumaşlar üzerinde canlı renkler ve kusursuz detaylar sunuyoruz. Tasarımlarınızı sınırsız renk seçenekleri ve hızlı üretim avantajıyla gerçeğe dönüştürüyoruz.
+                         </p>
+                         <a href="#" class="main_button">Hizmetlerimiz</a>
+                    </div>
+               </div>
+          </div>
+     </div>
+
+     <div class="hakkimizda container mainpage-summary">
+          <div class="row">
+               <div class="col-6">
+                    <div class="mainpage-summary-content ">
+                         <h3>20 Yıllık Deneyim ile Çalışıyoruz</h3>
+                         <p>Sektörde 20 yılı aşkın süredir edindiğimiz bilgi birikimi ve deneyimle, müşterilerimize en iyi hizmeti sunmayı ilke edindik. Yıllar boyunca değişen moda trendlerini ve teknolojik gelişmeleri yakından takip ederek, her zaman yenilikçi ve kaliteli çözümler ürettik.</p>
+                         <a href="#" class="main_button">Hakkımızda</a>
+                    </div>
+               </div>
+               <div class="col-6 mainpage-summary-image d-flex align-items-center justify-content-center">
+                    <div class="about-image-wrap custom-border-radius-start">
+                         <img src={% static "/images/others/kis_kreasyonu01.png" %} class="about-image custom-border-radius-start img-fluid" alt="">
+                    </div>
+               </div>
+          </div>
+     </div>
+
+     <div class="galeri container mainpage-summary">
+          <div class="row">
+               <div class="col-6 mainpage-summary-image d-flex align-items-center justify-content-center">
+                    <div class="about-image-wrap custom-border-radius-start">
+                         <img src={% static "/images/others/kis_kreasyonu01.png" %} class="about-image custom-border-radius-start img-fluid" alt="">
+                    </div>
+               </div>
+               <div class="col-6">
+                    <div class="mainpage-summary-content ">
+                         <h3>Çalışma Alanlarımız</h3>
+                         <p>Tekstil sektörünün en yenilikçi ve modern çözümlerini sunmak için özenle tasarlanmış çalışma alanlarımızda üretim yapıyoruz. Dijital baskı teknolojilerinden kumaş işleme süreçlerine kadar her aşamada kalite ve hassasiyetle çalışıyoruz.
+                         </p>
+                         <a href="{%url 'gallery'%}" class="main_button">Galeri</a>
+                    </div>
+               </div>
+          </div>
+     </div>
+
+{% endblock  %}

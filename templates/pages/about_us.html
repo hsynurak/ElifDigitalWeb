@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Hakkımızda{% endblock %}
+
+{% block style_css %}
+<style>
+  :root { --brand: #0ABAB5; }
+  .about-hero {
+    background: linear-gradient(0deg, rgba(255,255,255,0.85), rgba(255,255,255,0.85)),
+                url("{% static 'images/cover/about-cover.jpg' %}") center/cover no-repeat;
+    border-radius: 16px;
+  }
+  .about-hero h1 { color: var(--brand); }
+  .lead-muted { color: #5f6b6b; }
+
+  .about-card {
+    border: 0;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.06);
+  }
+  .about-icon {
+    width: 40px; height: 40px;
+    display: inline-flex; align-items:center; justify-content:center;
+    border-radius: 12px; background:#f3f6f6; margin-right: .5rem;
+    font-size: 20px;
+  }
+  .stat {
+    border-radius: 16px; background:#f9fbfb; padding: 24px; text-align:center;
+  }
+  .stat h3 { color: var(--brand); margin: 0; }
+  .stat p { margin: 0; color:#6c7a7a; }
+
+  .values li { margin-bottom: .5rem; }
+  .values li::marker { color: var(--brand); }
+
+  .btn-teal {
+    background: var(--brand); border: none;
+  }
+  .btn-teal:hover { filter: brightness(.95); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+     <section class="about-hero p-5 mb-5">
+          <div class="row align-items-center g-4">
+               <div class="col-12 col-lg-7">
+               <h1 class="mb-3">Hakkımızda</h1>
+               <h3 class="lead lead-muted mb-0">{{about_us_content.short_description}}</h3>
+               <p class="mt-3">{{about_us_content.description}}</p>
+               </div>
+               <div class="col-12 col-lg-5">
+               <div class="d-flex gap-3">
+                    <div class="stat flex-fill">
+                    <h3>+20</h3><p>Yıllık Deneyim</p>
+                    </div>
+                    <div class="stat flex-fill">
+                    <h3>1000+</h3><p>Proje</p>
+                    </div>
+               </div>
+               </div>
+          </div>
+     </section>
+     <section class="mb-5">
+          <div class="row g-4">
+               <div class="col-lg-2"></div>
+               <div class="col-12 col-lg-4">
+                    <div class="card about-card h-100">
+                         <div class="card-body p-4">
+                              <div class="about-icon">🎯</div><strong>Misyon</strong>
+                              <p class="mt-3 mb-0">{{about_us_content.mission}}</p>
+                         </div>
+                    </div>
+               </div>
+               <div class="col-12 col-lg-4">
+                    <div class="card about-card h-100">
+                         <div class="card-body p-4">
+                              <div class="about-icon">🔭</div><strong>Vizyon</strong>
+                              <p class="mt-3 mb-0">{{about_us_content.vision}}</p>
+                         </div>
+                    </div>
+               </div>
+               <div class="col-lg-2"></div>
+
+          </div>
+     </section>
+
+</div>
+{% endblock %}

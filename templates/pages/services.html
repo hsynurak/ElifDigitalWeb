@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Hizmetlerimiz{% endblock %}
+
+{% block style_css %}
+<style>
+  .services-hero {
+    background: url("{% static 'images/slider/slider02.jpg' %}") center/cover no-repeat;
+    height: 50vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 16px;
+    margin: 30px 0;
+    position: relative;
+  }
+  .services-hero::after {
+    content: "";
+    position: absolute;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(0,0,0,0.4);
+    border-radius: 16px;
+  }
+  .services-hero h2 {
+    color: #fff;
+    z-index: 1;
+    font-size: 2.5rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,.7);
+  }
+
+  .process-step {
+    padding: 30px;
+    margin: 20px 0;
+    border-radius: 16px;
+    background-color: #f8f9fa;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+  }
+  .process-step:hover {
+    transform: translateY(-5px);
+  }
+  .process-step h4 {
+    color: #07777a;
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+  .process-step p {
+    color: #333;
+    font-size: 1rem;
+  }
+
+  .step-image {
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    width: 100%;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+
+     <div class="text-center my-5">
+          <h3 style="color:#0ABAB5; font-weight:bold;">Bir Desenin Yolculuğu</h3>
+          <p class="text-muted">Bir fikrin tasarıma dönüşmesinden, kumaş üzerine hayat bulmasına kadar olan sürecimiz.</p>
+     </div>
+
+     {% for step in design_steps %}
+          <div class="row align-items-center process-step {% if step.reverse_layout %}flex-md-row-reverse{% endif %}">
+               <div class="col-md-6">
+                    <img src="{{ step.image.url }}" alt="{{ step.title }}" class="step-image">
+               </div>
+               <div class="col-md-6">
+                    <h4>{{ step.title }}</h4>
+                    <p>{{ step.description }}</p>
+               </div>
+          </div>
+     {% endfor %}
+
+</div>
+{% endblock %}

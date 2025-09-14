@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}İletişim{% endblock %}
+
+{% block style_css %}
+<style>
+  .contact-card h5 { color:#07777a; }
+  .map-embed {
+    width: 100%;
+    height: 420px;
+    border: 0;
+    border-radius: 16px;
+  }
+  .contact-icon {
+    width: 38px; height: 38px;
+    display:inline-flex; align-items:center; justify-content:center;
+    border-radius: 10px; background:#f3f6f6; margin-right:10px;
+  }
+  .main_button {
+     background-color: #dbbf95;
+     color: #2a2836;
+     border: none;
+     padding: 10px 20px;
+     border-radius: 5px;
+     font-weight: bold;
+     text-decoration: none;
+}
+.main_button:hover {
+     background-color: #2a2836;
+     color: #dbbf95;
+}
+
+.contact-text {
+    color: #07777a;
+    text-decoration: none;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <h2 class="mb-4 text-center" style="color:#0ABAB5;">İletişim</h2>
+
+  <div class="row g-4 align-items-stretch">
+    <div class="col-12 col-lg-5">
+      <div class="card h-100 shadow-sm contact-card">
+        <div class="card-body p-4">
+          <h5 class="mb-3">Adres & İletişim Bilgileri</h5>
+
+          <address itemscope itemtype="https://schema.org/PostalAddress" class="mb-4">
+            <div class="d-flex align-items-start mb-2">
+              <span class="contact-icon">📍</span>
+              <div>
+                <strong itemprop="streetAddress">Gürsel Mah Berkay Sk No:3 Yazıcı, İşhanı Kat:2</strong><br>
+                <span itemprop="addressLocality">34400 Kağıthane/İstanbul</span>, 
+                <span itemprop="addressRegion">Türkiye</span>
+              </div>
+            </div>
+          </address>
+
+          <div class="d-flex align-items-center mb-2">
+            <span class="contact-icon">📞</span>
+            <a href="tel:+90-212-000-0000" class="text-decoration-none contact-text">+90 (212) 000 00 00</a>
+          </div>
+
+          <div class="d-flex align-items-center mb-2">
+            <span class="contact-icon">✉️</span>
+            <a href="mailto:info@ornekfirma.com" class="text-decoration-none contact-text">info@ornekfirma.com</a>
+          </div>
+
+          <div class="d-flex align-items-center mb-4">
+            <span class="contact-icon">💬</span>
+            <a href="https://wa.me/905550000000" class="text-decoration-none contact-text" target="_blank" rel="noopener">
+              WhatsApp ile yazın
+            </a>
+          </div>
+          <a class="main_button"
+             href="https://www.google.com/maps/dir//G%C3%BCrsel+Mah+Berkay+Sk+No:3+Yaz%C4%B1c%C4%B1,+%C4%B0%C5%9Fhan%C4%B1+Kat:2,+34400+Ka%C4%9F%C4%B1thane%2F%C4%B0stanbul/@41.0708807,28.8896892,12z/data=!4m8!4m7!1m0!1m5!1m1!1s0x14cab6df69b233c3:0xb412615f4731426d!2m2!1d28.97209!2d41.07091?hl=tr&entry=ttu&g_ep=EgoyMDI1MDgwNi4wIKXMDSoASAFQAw%3D%3D"
+             target="_blank" rel="noopener">
+            Yol Tarifi Al
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-7">
+      <iframe
+        class="map-embed shadow-sm"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3007.91228410428!2d28.969515076088488!3d41.07090997134176!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab6df69b233c3%3A0xb412615f4731426d!2sElif%20Dijital%20Bask%C4%B1%20ve%20Kuma%C5%9F%20San.%20Tic.%20Ltd.%20%C5%9Eti.!5e0!3m2!1str!2str!4v1754835154408!5m2!1str!2str">
+      </iframe>
+      <div class="mt-2 text-end">
+        <a href="https://maps.app.goo.gl/7kfwFdXEbKnRqfy49" target="_blank" rel="noopener" class="main_button">
+          Haritayı Google Maps’te aç →
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
